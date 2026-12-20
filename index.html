@@ -2,132 +2,140 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#176b61">
 <title>智慧藥事照護－銀髮族運動姿勢偵測系統</title>
 <style>
-:root{--blue:#176b87;--light:#eaf6f8;--ink:#20323b;--green:#23845b;--orange:#c66b22}
-*{box-sizing:border-box}
-body{margin:0;font-family:system-ui,"Noto Sans TC",sans-serif;background:#f4f8fa;color:var(--ink);font-size:18px;line-height:1.55}
-header{background:linear-gradient(120deg,#145b78,#238b91);color:white;padding:26px 18px;text-align:center}
-header h1{font-size:clamp(24px,4vw,36px);margin:0 0 8px}
-header p{margin:0}
-main{max-width:1100px;margin:22px auto;padding:0 14px;display:grid;gap:18px}
-.card{background:white;border-radius:18px;padding:20px;box-shadow:0 3px 14px #183b4a12}
-h2{margin:0 0 14px;color:#155f79;font-size:24px}
-label{display:block;font-weight:650;margin:10px 0 5px}
-input,select,textarea,button{font:inherit;border-radius:10px}
-input,select,textarea{width:100%;padding:12px;border:1px solid #b8cbd2;background:#fff;color:var(--ink)}
-button{border:0;padding:12px 17px;background:var(--blue);color:white;font-weight:700;cursor:pointer;margin:5px 4px 5px 0}
-button.secondary{background:#e5f1f4;color:#15566b;border:1px solid #c5dce3}
-button.green{background:var(--green)}
-button.orange{background:var(--orange)}
-button:disabled{opacity:.55;cursor:not-allowed}
-.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-.row>*{flex:1;min-width:150px}
-.note{font-size:15px;color:#536b75}
-.status{padding:10px 12px;border-radius:10px;background:var(--light);margin-top:10px;white-space:pre-wrap}
-.grid{display:grid;grid-template-columns:1.2fr 1fr;gap:18px}
-video,canvas{width:100%;max-height:430px;object-fit:contain;background:#17252b;border-radius:12px}
-.camera-wrap{position:relative}
-.camera-wrap canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-#camera{display:block}
-.metric{background:#eef6f7;border-radius:12px;padding:12px;text-align:center}
-.metric strong{display:block;font-size:28px;color:#176b87}
-.chatlog{height:230px;overflow:auto;background:#f6fafb;border:1px solid #d6e4e8;border-radius:12px;padding:12px}
-.msg{padding:9px 12px;border-radius:12px;margin:7px 0;max-width:92%;white-space:pre-wrap}
-.user{background:#dceff7;margin-left:auto}.bot{background:#e9f2e9}
-small{color:#5b7078}
-footer{text-align:center;padding:20px;color:#62747a;font-size:14px}
-@media(max-width:760px){.grid{grid-template-columns:1fr}.card{padding:16px}body{font-size:17px}}
+:root{--green:#176b61;--green2:#e8f4ef;--mint:#d7eee5;--cream:#fbfaf5;--ink:#203431;--muted:#647571;--orange:#f2a65a;--red:#bd5148;--line:#dce7e1;--white:#fff}
+*{box-sizing:border-box} body{margin:0;background:var(--cream);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans TC",sans-serif;font-size:17px}
+button,input,select,textarea{font:inherit} button{cursor:pointer;border:0;border-radius:14px;padding:13px 18px;font-weight:750}
+.topbar{background:var(--green);color:white;padding:18px max(18px,calc((100vw - 1180px)/2));display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;gap:12px;align-items:center}.logo{width:46px;height:46px;border-radius:15px;background:#ffffff24;display:grid;place-items:center;font-size:25px}
+.brand h1{font-size:clamp(18px,3vw,25px);margin:0}.brand small{display:block;opacity:.82;font-size:13px;margin-top:3px}
+.topnote{font-size:14px;opacity:.9}
+main{max-width:1180px;margin:auto;padding:22px 18px 55px}
+.welcome{background:linear-gradient(120deg,#e5f2eb,#f5f4e9);border:1px solid var(--line);border-radius:22px;padding:22px;margin-bottom:18px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.welcome h2{font-size:clamp(23px,4vw,32px);margin:0 0 8px}.welcome p{margin:0;color:#52645e;line-height:1.65}.welcome .badge{background:white;border-radius:18px;padding:14px 18px;min-width:130px;text-align:center;color:var(--green);font-weight:800}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:4px 0 14px;margin-bottom:8px}.tab{background:#edf1ed;color:#40534e;white-space:nowrap}.tab.active{background:var(--green);color:white}
+.panel{display:none}.panel.active{display:block}
+.grid{display:grid;grid-template-columns:1.25fr .75fr;gap:18px}.card{background:white;border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:0 5px 18px #264d3b08;margin-bottom:18px}
+.card h3{margin:0 0 14px;font-size:21px}.sub{color:var(--muted);font-size:15px;line-height:1.55}
+.cameraBox{position:relative;background:#172622;border-radius:16px;overflow:hidden;aspect-ratio:4/3;display:grid;place-items:center}
+video{width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.camPlaceholder{position:absolute;color:white;text-align:center;padding:20px;line-height:1.7}.camPlaceholder .emoji{font-size:45px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px}.primary{background:var(--green);color:white}.secondary{background:var(--green2);color:var(--green)}.danger{background:#fae9e7;color:#963c35}.primary:disabled{opacity:.5;cursor:not-allowed}
+select,input[type=number],input[type=password],input[type=text],textarea{border:1px solid #cbd9d2;border-radius:12px;padding:12px;background:white;color:var(--ink);min-height:48px;width:100%}
+label{font-weight:700;display:block;margin:8px 0}.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.stat{background:#f3f8f5;border-radius:15px;padding:15px}.stat strong{display:block;font-size:30px;color:var(--green)}.stat span{font-size:14px;color:var(--muted)}
+.progress{height:14px;background:#e7eee9;border-radius:99px;overflow:hidden;margin:12px 0}.progress>div{height:100%;background:linear-gradient(90deg,#4c9c7d,#9bc9a7);width:0%;transition:width .3s}
+.tip{background:#fff6e8;border-left:5px solid var(--orange);padding:13px 15px;border-radius:12px;line-height:1.6;margin-top:14px}.status{font-weight:750;color:var(--green);margin-top:10px;min-height:26px}
+.exerciseCards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.exercise{border:2px solid var(--line);border-radius:16px;padding:14px;background:white;text-align:left;color:var(--ink)}.exercise.selected{border-color:var(--green);background:#f0f8f3}.exercise b{display:block;font-size:18px;margin:6px 0}.exercise .icon{font-size:28px}
+.keypoints{display:grid;grid-template-columns:repeat(2,1fr);gap:5px;max-height:250px;overflow:auto;margin-top:10px}.kp{font-size:13px;padding:7px 9px;background:#f4f7f4;border-radius:8px;display:flex;justify-content:space-between;gap:8px}
+.medicineGrid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.med{border:1px solid var(--line);border-radius:16px;padding:17px}.med h4{font-size:19px;margin:0 0 8px}.med p{margin:7px 0;line-height:1.55}.risk{display:inline-block;background:#fff0e3;color:#8a4d1e;padding:5px 9px;border-radius:20px;font-size:13px;font-weight:800}
+.historyItem{padding:12px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:10px}.empty{color:var(--muted);padding:15px 0}
+.aiAnswer{white-space:pre-wrap;background:#f3f8f5;border-radius:14px;padding:15px;min-height:70px;line-height:1.65;overflow-wrap:anywhere}
+.footer{text-align:center;color:#667771;font-size:13px;line-height:1.7;margin-top:22px}
+.modal{position:fixed;inset:0;background:#10231fcc;display:none;place-items:center;padding:18px;z-index:5}.modal.show{display:grid}.modalbox{background:white;border-radius:20px;padding:22px;max-width:480px;width:100%}.modalbox h3{margin-top:0}
+@media(max-width:600px){#speakHelp,#voiceCommand,#stopSpeech{min-width:130px}.card[aria-label="語音輔助功能"] .row{width:100%}.card[aria-label="語音輔助功能"] .row button{flex:1}}
+@media(max-width:780px){.grid{grid-template-columns:1fr}.welcome{align-items:flex-start}.welcome .badge{min-width:100px}.exerciseCards{grid-template-columns:1fr}.medicineGrid{grid-template-columns:1fr}.topnote{display:none}}
+@media(max-width:420px){body{font-size:16px}main{padding:14px 12px 40px}.card{padding:15px}.welcome{padding:17px}.welcome .badge{display:none}.row button{flex:1}.stats{grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body>
-<header>
-<h1>智慧藥事照護－銀髮族運動姿勢偵測系統</h1>
-<p>結合簡易 AI 姿勢辨識與健康提醒，陪伴長者安全活動</p>
+<header class="topbar">
+  <div class="brand"><div class="logo">✚</div><div><h1>智慧藥事照護</h1><small>銀髮族運動姿勢偵測系統</small></div></div>
+  <div class="topnote">安心活動・安全用藥・健康生活</div>
 </header>
 <main>
-<section class="card">
-<h2>🔐 AI 助理設定</h2>
-<label for="apiKey">OpenRouter API Key</label>
-<div class="row"><input id="apiKey" type="password" placeholder="請貼上 sk-or-v1-..."><button class="secondary" style="flex:0 0 auto" id="toggleKey">顯示</button></div>
-<div class="row">
-<div><label for="model">AI 模型</label><select id="model"><option value="openai/gpt-4o-mini">GPT-4o mini</option><option value="google/gemini-2.0-flash-001">Gemini 2.0 Flash</option><option value="anthropic/claude-3.5-haiku">Claude 3.5 Haiku</option></select></div>
-<div><label>&nbsp;</label><button id="testApi" class="green">測試 API 連線</button><button id="clearKey" class="secondary">清除 Key</button></div>
-</div>
-<div id="apiStatus" class="status">尚未測試。請輸入自己的 OpenRouter API Key。</div>
-<p class="note">安全提醒：Key 只暫存在目前頁面的記憶體中，重新整理頁面會清除。請勿將 Key 寫進公開 HTML 或分享給他人。瀏覽器會直接將請求送往 OpenRouter。</p>
+<section class="welcome">
+  <div><h2>今天也一起動一動！</h2><p>透過簡單運動與姿勢回饋，培養規律活動習慣。<br>開始前請確認周圍安全，必要時請家人陪同。</p></div>
+  <div class="badge">👵🏻 65 歲以上<br><span style="font-size:13px;font-weight:600">友善操作介面</span></div>
 </section>
-
-<section class="grid">
-<div class="card">
-<h2>📷 人體姿勢偵測</h2>
-<p>請將平板固定好，讓全身盡量出現在鏡頭內。開始前請先確認周圍安全，必要時請旁人陪同。</p>
-<div class="camera-wrap"><video id="camera" autoplay playsinline muted></video><canvas id="overlay"></canvas></div>
-<div class="row"><button id="startCamera">開啟相機並開始偵測</button><button id="stopCamera" class="secondary">停止相機</button></div>
-<div id="poseStatus" class="status">尚未啟動相機。</div>
-<p class="note">偵測使用 MediaPipe Pose Landmarker；關節信心值低於 0.5 時會標示為低可信度。請勿將此功能當作醫療診斷或跌倒風險評估。</p>
-</div>
-<div class="card">
-<h2>🏃 運動練習與計次</h2>
-<label for="exercise">選擇動作</label>
-<select id="exercise"><option value="raise">抬腿練習</option><option value="arm">手臂伸展</option><option value="sit">坐站練習</option></select>
-<div class="row">
-<div class="metric"><strong id="repCount">0</strong>完成次數</div>
-<div class="metric"><strong id="angle">--°</strong>參考角度</div>
-</div>
-<div id="exerciseHint" class="status">請選擇動作並依照畫面提示緩慢進行。</div>
-<button id="resetCount" class="secondary">次數歸零</button>
-<label for="goal">今日運動目標（分鐘）</label>
-<div class="row"><input id="goal" type="number" min="1" max="180" value="15"><button id="saveGoal">設定目標</button></div>
-<div class="metric"><strong id="minutes">0</strong>今日已記錄分鐘</div>
-<button id="addMinute" class="green">記錄 1 分鐘</button>
-<div id="goalStatus" class="status">今日目標：15 分鐘</div>
-</div>
+<section class="card" aria-label="語音輔助功能" style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
+  <div><h3 style="margin:0 0 5px">🔊 語音小幫手</h3><div class="sub">聆聽操作提醒，也可以用簡單口令操作網站。</div><div id="voiceStatus" class="status" style="margin-top:5px">語音功能已就緒</div></div>
+  <div class="row" style="margin:0"><button class="secondary" id="speakHelp">🔊 播放操作說明</button><button class="primary" id="voiceCommand">🎤 開始說話</button><button class="danger" id="stopSpeech">🔇 停止語音</button></div>
 </section>
-
-<section class="card">
-<h2>💬 藥事健康 AI 助理</h2>
-<div id="chatlog" class="chatlog"><div class="msg bot">您好！可以詢問一般用藥安全、運動前注意事項或健康生活資訊。若有急性症狀，請直接尋求醫療協助。</div></div>
-<label for="question">輸入問題</label>
-<textarea id="question" rows="3" placeholder="例如：運動前需要注意什麼？"></textarea>
-<div class="row"><button id="sendChat">送出問題</button><button id="voiceInput" class="secondary">🎙️ 語音輸入</button><button id="speakLast" class="secondary">🔊 朗讀最新回覆</button></div>
-<div id="chatStatus" class="note">語音輸入支援度依瀏覽器而異；部分 Android 瀏覽器需允許麥克風。</div>
+<nav class="tabs" aria-label="主要功能">
+  <button class="tab active" data-tab="training">🏃 運動偵測</button><button class="tab" data-tab="record">📊 運動紀錄</button><button class="tab" data-tab="medicine">💊 藥物安全衛教</button><button class="tab" data-tab="about">ℹ️ 使用說明</button>
+</nav>
+<section id="training" class="panel active">
+<div class="exerciseCards" style="margin-bottom:18px">
+  <button class="exercise selected" data-ex="knee"><span class="icon">🦵</span><b>原地抬腿</b><span class="sub">左右膝輪流抬高</span></button>
+  <button class="exercise" data-ex="arm"><span class="icon">🙆</span><b>手臂伸展</b><span class="sub">手臂向上伸展再放下</span></button>
+  <button class="exercise" data-ex="sit"><span class="icon">🪑</span><b>坐站運動</b><span class="sub">由坐姿慢慢站起</span></button>
+</div>
+<div class="grid">
+ <div class="card"><h3>📷 即時姿勢偵測</h3><div class="cameraBox"><video id="video" playsinline muted></video><canvas id="overlay"></canvas><div class="camPlaceholder" id="placeholder"><div class="emoji">📱</div><b>尚未開啟相機</b><br>請按下方按鈕並允許相機權限</div></div>
+  <div class="row"><button class="primary" id="startCam">開啟相機並開始</button><button class="secondary" id="stopCam" disabled>停止相機</button></div><div class="status" id="cameraStatus" role="status">相機尚未啟動</div><p class="sub">請將全身放入畫面，手機或平板保持穩定，並在光線充足、地面平坦的環境操作。</p></div>
+ <div><div class="card"><h3>🎯 今日運動進度</h3><div class="stats"><div class="stat"><strong id="count">0</strong><span>本次完成次數</span></div><div class="stat"><strong id="goal">20</strong><span>每日目標次數</span></div></div><div class="progress"><div id="progressBar"></div></div><div class="sub" id="progressText">完成 0% · 再接再厲！</div><label for="goalInput">設定每日目標（次）</label><div class="row" style="margin-top:4px"><input id="goalInput" type="number" min="1" max="300" value="20" style="width:115px"><button class="secondary" id="saveGoal">儲存目標</button></div></div>
+  <div class="card"><h3>💡 姿勢小提醒</h3><div id="feedback" class="tip">請先選擇運動並開啟相機。動作放慢、保持呼吸，不要勉強自己。</div><p class="sub" style="margin-bottom:0">目前動作：<b id="currentExercise">原地抬腿</b><br>偵測狀態：<span id="detectState">等待相機</span></p></div></div>
+</div>
+<div class="card"><h3>🦴 COCO 標準 17 個關節點</h3><p class="sub">畫面僅顯示對應的 17 個主要關節點。信心值為模型估計的可見程度，並非醫療檢查結果。</p><div class="keypoints" id="keypointList"><div class="empty">開啟相機後顯示關節資訊。</div></div></div>
 </section>
+<section id="record" class="panel"><div class="grid"><div class="card"><h3>📅 今日活動摘要</h3><div class="stats"><div class="stat"><strong id="todayTotal">0</strong><span>今日累計次數</span></div><div class="stat"><strong id="todayPercent">0%</strong><span>目標完成率</span></div></div><div class="progress"><div id="recordBar"></div></div><p class="sub">完成率達 100% 即代表達成自行設定的每日目標。</p></div><div class="card"><h3>📝 儲存本次紀錄</h3><p class="sub">每次運動結束後，可將本次次數與運動項目儲存至本機。</p><button class="primary" id="saveSession" disabled>儲存本次運動</button><div class="status" id="saveStatus"></div></div></div><div class="card"><h3>歷史運動紀錄</h3><div id="historyList" class="empty">目前尚無紀錄。</div><button class="danger" id="clearHistory" style="margin-top:14px">清除本機紀錄</button></div></section>
+<section id="medicine" class="panel">
+ <div class="card"><h3>💊 藥物與活動安全</h3><button class="secondary" id="speakMedicine">🔊 聆聽藥物安全衛教</button><p class="sub">部分藥物可能造成頭暈、嗜睡、姿勢性低血壓或低血糖，增加活動時跌倒的風險。以下為一般衛教資訊，實際情況仍須依個人處方及醫療專業人員評估。</p>
+ <div class="medicineGrid">
+  <article class="med"><h4>🌙 鎮靜安眠藥</h4><span class="risk">嗜睡／反應變慢</span><p><b>可能影響：</b>嗜睡、頭暈、步態不穩，部分藥物可能影響隔天精神與平衡。</p><p><b>活動提醒：</b>服藥後避免夜間自行起身運動；白天若仍昏沉，先暫停活動並尋求協助。</p><p><b>用藥注意：</b>依醫囑於指定時間使用，避免自行加量，也不要與酒精併用。</p></article>
+  <article class="med"><h4>❤️ 降血壓藥</h4><span class="risk">頭暈／姿勢性低血壓</span><p><b>可能影響：</b>部分藥物可能使血壓降低，起身過快時出現頭暈或眼前發黑。</p><p><b>活動提醒：</b>從躺姿或坐姿起身時分段慢慢來；若頭暈，立即坐下或躺下。</p><p><b>用藥注意：</b>規律量測並記錄血壓，勿自行停藥或調整劑量。</p></article>
+  <article class="med"><h4>🍬 降血糖藥</h4><span class="risk">低血糖／冒冷汗</span><p><b>可能影響：</b>部分降血糖藥可能造成低血糖，出現發抖、冒冷汗、心悸、飢餓或意識混亂。</p><p><b>活動提醒：</b>依醫療人員建議安排進食與運動；若有低血糖症狀，立即停止活動並依既定低血糖處置計畫處理。</p><p><b>用藥注意：</b>留意血糖變化，外出活動可備妥醫療人員建議的快速補充糖分來源。</p></article>
+  <article class="med"><h4>💧 利尿劑</h4><span class="risk">頻尿／脫水／姿勢性低血壓</span><p><b>可能影響：</b>排尿次數增加，部分情況可能造成脫水、電解質異常或頭暈。</p><p><b>活動提醒：</b>安排方便如廁的運動時間與路線，夜間起身注意照明及防滑。</p><p><b>用藥注意：</b>依處方時間服用；飲水量及電解質補充應依個人病情與醫囑調整。</p></article>
+ </div></div><div class="card" id="aiPharmacy"><h3>🤖 AI 藥事問答小幫手</h3><p class="sub">可輸入藥物名稱或用藥疑問，讓 AI 協助整理一般藥物資訊。請勿輸入姓名、身分證字號、病歷號等個人資料。</p>
+  <label for="openrouterKey">OpenRouter API Key</label><input id="openrouterKey" type="password" autocomplete="off" placeholder="請貼上 sk-or-v1- 開頭的 API Key">
+  <div class="row"><button class="secondary" id="toggleKey">顯示／隱藏 Key</button><button class="secondary" id="clearKey">清除 Key</button></div>
+  <label for="aiModel">AI 模型</label><select id="aiModel"><option value="openai/gpt-4o-mini">GPT-4o mini</option><option value="google/gemini-2.0-flash-001">Gemini 2.0 Flash</option></select>
+  <label for="aiQuestion">想詢問的問題</label><textarea id="aiQuestion" rows="4" placeholder="例如：Metformin 常見副作用有哪些？服藥時要注意什麼？"></textarea>
+  <div class="row"><button class="primary" id="askAI">送出問題</button><button class="secondary" id="clearAI">清除內容</button></div>
+  <div class="status" id="aiStatus" role="status">API Key 僅暫存在目前頁面，重新整理後需重新輸入。</div>
+  <h4>AI 回覆</h4><div class="aiAnswer" id="aiAnswer">尚未提出問題。</div>
+  <div class="tip"><b>重要提醒：</b>AI 回覆可能有錯誤或遺漏，僅供一般衛教參考，不可取代藥師、醫師評估，也不可依此自行停藥或更改劑量。API Key 請勿分享或放入公開程式碼。</div>
+ </div>
+ <div class="tip"><b>重要提醒：</b>若運動時胸痛、明顯喘不過氣、暈厥、嚴重頭暈或出現低血糖症狀，請立即停止活動並尋求適當醫療協助。請勿因本頁資訊自行停藥或更改藥物劑量。</div>
+</section>
+<section id="about" class="panel"><div class="card"><h3>📘 使用方式</h3><ol style="line-height:2.0;padding-left:24px"><li>使用 HTTPS 網址開啟本網站，允許瀏覽器使用相機。</li><li>選擇原地抬腿、手臂伸展或坐站運動。</li><li>將身體完整放入鏡頭範圍，依畫面提醒緩慢完成動作。</li><li>系統依關節位置變化估算動作次數，完成後可到「運動紀錄」儲存。</li><li>可閱讀「藥物安全衛教」，了解常見藥物可能造成的活動風險。</li></ol></div><div class="card"><h3>🔒 隱私與使用限制</h3><p class="sub" style="font-size:16px">本 Demo 透過瀏覽器相機及 MediaPipe 在裝置端進行姿勢估算，不會主動上傳或儲存相機影像。運動次數與目標以 localStorage 儲存在目前瀏覽器。清除瀏覽器資料可能使紀錄消失。</p><p class="sub" style="font-size:16px">本系統僅供健康促進與藥事衛教展示，不具醫療診斷、跌倒預測或復健處方功能。關節點信心值、角度及次數可能受光線、遮擋、鏡頭角度及衣著影響，不應作為醫療決策依據。</p></div></section>
+<footer class="footer">智慧藥事照護－銀髮族運動姿勢偵測系統 Demo<br>健康促進與藥事衛教輔助工具｜非醫療診斷系統</footer>
 </main>
-<footer>本系統為課程展示與健康促進用途，不能取代醫師、藥師或物理治療師的專業評估。</footer>
 <script type="module">
-import { PoseLandmarker, FilesetResolver, DrawingUtils } from "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14";
+import { FilesetResolver, PoseLandmarker } from "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14";
 const $=id=>document.getElementById(id);
-let apiKey="",stream=null,landmarker=null,raf=0,lastVideoTime=-1,rep=0,phase="down",lastReply="",minutes=0;
-$("toggleKey").onclick=()=>{const e=$("apiKey");e.type=e.type==="password"?"text":"password";$("toggleKey").textContent=e.type==="password"?"顯示":"隱藏"};
-$("apiKey").addEventListener("input",e=>apiKey=e.target.value.trim());
-$("clearKey").onclick=()=>{apiKey="";$("apiKey").value="";$("apiStatus").textContent="已清除目前頁面的 API Key。"};
-async function askOpenRouter(prompt){
- if(!apiKey)throw new Error("請先輸入 OpenRouter API Key。");
- const r=await fetch("https://openrouter.ai/api/v1/chat/completions",{method:"POST",headers:{"Authorization":"Bearer "+apiKey,"Content-Type":"application/json","HTTP-Referer":location.href,"X-Title":"智慧藥事照護銀髮族運動姿勢偵測系統"},body:JSON.stringify({model:$("model").value,messages:[{role:"system",content:"你是繁體中文健康照護助理。提供一般健康與用藥安全資訊，不做診斷、不擅自調整處方。提醒長者有疑慮應詢問醫師或藥師，回答清楚簡短。"},{"role":"user","content":prompt}]})});
- const data=await r.json();if(!r.ok)throw new Error(data.error?.message||"API 請求失敗（"+r.status+"）");return data.choices?.[0]?.message?.content||"目前沒有收到文字回覆。";
-}
-$("testApi").onclick=async()=>{ $("apiStatus").textContent="測試中…";try{const x=await askOpenRouter("請只回覆：連線成功");$("apiStatus").textContent="✅ "+x;}catch(e){$("apiStatus").textContent="❌ "+e.message;}};
-function addMsg(t,who){const d=document.createElement("div");d.className="msg "+who;d.textContent=t;$("chatlog").appendChild(d);$("chatlog").scrollTop=$("chatlog").scrollHeight;}
-$("sendChat").onclick=async()=>{const q=$("question").value.trim();if(!q)return;addMsg(q,"user");$("question").value="";$("sendChat").disabled=true;$("chatStatus").textContent="AI 回覆中…";try{lastReply=await askOpenRouter(q);addMsg(lastReply,"bot");$("chatStatus").textContent="回覆完成。";}catch(e){$("chatStatus").textContent="發生錯誤："+e.message;addMsg("目前無法取得回覆："+e.message,"bot");}finally{$("sendChat").disabled=false;}};
-$("speakLast").onclick=()=>{if(!lastReply){$("chatStatus").textContent="目前沒有可朗讀的回覆。";return;}if(!("speechSynthesis"in window)){ $("chatStatus").textContent="此瀏覽器不支援語音朗讀。";return;}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(lastReply);u.lang="zh-TW";speechSynthesis.speak(u);};
-$("voiceInput").onclick=()=>{const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){$("chatStatus").textContent="此瀏覽器不支援語音輸入，請改用 Chrome 或直接打字。";return;}const rec=new SR();rec.lang="zh-TW";rec.interimResults=false;rec.onresult=e=>$("question").value=e.results[0][0].transcript;rec.onerror=e=>$("chatStatus").textContent="語音輸入失敗："+e.error;rec.start();$("chatStatus").textContent="請開始說話…";};
-async function initPose(){if(landmarker)return landmarker;const vision=await FilesetResolver.forVisionTasks("https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm");landmarker=await PoseLandmarker.createFromOptions(vision,{baseOptions:{modelAssetPath:"https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task",delegate:"GPU"},runningMode:"VIDEO",numPoses:1});return landmarker;}
-$("startCamera").onclick=async()=>{try{$("poseStatus").textContent="正在載入姿勢模型並開啟相機…";await initPose();stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:"user"},audio:false});$("camera").srcObject=stream;await $("camera").play();$("poseStatus").textContent="相機已開啟，請讓全身進入畫面。";loop();}catch(e){$("poseStatus").textContent="無法啟動："+e.message+"。請確認使用 HTTPS、允許相機權限，並使用支援的瀏覽器。";}};
-$("stopCamera").onclick=()=>{cancelAnimationFrame(raf);if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;$("camera").srcObject=null;$("poseStatus").textContent="相機已停止。";};
-const ctx=$("overlay").getContext("2d");
-function angle(a,b,c){const v1=[a.x-b.x,a.y-b.y],v2=[c.x-b.x,c.y-b.y];const dot=v1[0]*v2[0]+v1[1]*v2[1],m=Math.hypot(...v1)*Math.hypot(...v2);return Math.acos(Math.max(-1,Math.min(1,dot/m)))*180/Math.PI;}
-function loop(){const v=$("camera"),c=$("overlay");if(!stream)return; if(v.readyState>=2&&v.currentTime!==lastVideoTime){lastVideoTime=v.currentTime;c.width=v.videoWidth;c.height=v.videoHeight;ctx.clearRect(0,0,c.width,c.height);const res=landmarker.detectForVideo(v,performance.now());if(res.landmarks?.length){const lm=res.landmarks[0];const draw=new DrawingUtils(ctx);draw.drawConnectors(lm,PoseLandmarker.POSE_CONNECTIONS,{color:"#46e2b1",lineWidth:4});lm.forEach(p=>{ctx.beginPath();ctx.arc(p.x*c.width,p.y*c.height,5,0,Math.PI*2);ctx.fillStyle=p.visibility<.5?"#999":"#ffcf4a";ctx.fill();});analyze(lm);}else $("poseStatus").textContent="尚未辨識到人體，請調整站位與光線。";}raf=requestAnimationFrame(loop);}
-function analyze(p){const vis=[11,12,13,14,15,16,23,24,25,26,27,28].every(i=>(p[i].visibility??0)>.5);if(!vis){$("poseStatus").textContent="部分關鍵點信心值低於 0.5，請調整站位或光線。";return;}$("poseStatus").textContent="✅ 已偵測到人體姿勢。關鍵點信心值良好。";let a=0,up=false,down=false;const ex=$("exercise").value;
-if(ex==="raise"){a=angle(p[23],p[25],p[27]);up=a<115;down=a>150;$("exerciseHint").textContent="抬腿參考：扶穩椅背，緩慢抬起膝蓋再放下。請勿勉強抬高。";}
-else if(ex==="arm"){a=angle(p[23],p[11],p[13]);up=a>145;down=a<110;$("exerciseHint").textContent="手臂伸展參考：在舒適範圍內慢慢抬高手臂，再放下。";}
-else{a=angle(p[11],p[23],p[25]);up=a>155;down=a<105;$("exerciseHint").textContent="坐站參考：請使用穩固椅子並有人陪同，坐下與站起都要緩慢。";}
-$("angle").textContent=Math.round(a)+"°";if(up&&phase==="down"){phase="up";}if(down&&phase==="up"){rep++;phase="down";$("repCount").textContent=rep;}}
-$("exercise").onchange=()=>{phase="down";$("exerciseHint").textContent="請依照動作提示緩慢進行，角度僅供參考。";};
-$("resetCount").onclick=()=>{rep=0;phase="down";$("repCount").textContent="0";};
-$("saveGoal").onclick=()=>{$("goalStatus").textContent="今日目標已設定為 "+Math.max(1,Number($("goal").value)||15)+" 分鐘。";};
-$("addMinute").onclick=()=>{minutes++;$("minutes").textContent=minutes;const g=Math.max(1,Number($("goal").value)||15);$("goalStatus").textContent=minutes>=g?"🎉 已達成今日運動目標！":"今日進度："+minutes+" / "+g+" 分鐘";};
+const video=$("video"),canvas=$("overlay"),ctx=canvas.getContext("2d");
+const COCO=[["鼻子",0],["左眼",2],["右眼",5],["左耳",7],["右耳",8],["左肩",11],["右肩",12],["左手肘",13],["右手肘",14],["左手腕",15],["右手腕",16],["左髖",23],["右髖",24],["左膝",25],["右膝",26],["左腳踝",27],["右腳踝",28]];
+const EDGES=[[0,1],[0,2],[1,3],[2,4],[5,6],[5,7],[7,9],[6,8],[8,10],[5,11],[6,12],[11,12],[11,13],[13,15],[12,14],[14,16]],mapIndex=COCO.map(x=>x[1]),names={knee:"原地抬腿",arm:"手臂伸展",sit:"坐站運動"};
+let landmarker=null,stream=null,running=false,lastVideoTime=-1,raf=0,selected="knee",reps=0,phase="down",lastCountAt=0,lastFeedback="",speechRecognition=null,isListening=false;
+const speechAvailable="speechSynthesis" in window;
+function speak(text){if(!speechAvailable){$("voiceStatus").textContent="此瀏覽器不支援語音播報。";return;}window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang="zh-TW";u.rate=.88;const vs=window.speechSynthesis.getVoices();const v=vs.find(x=>x.lang?.toLowerCase().startsWith("zh-tw"))||vs.find(x=>x.lang?.toLowerCase().startsWith("zh"));if(v)u.voice=v;u.onstart=()=>$("voiceStatus").textContent="正在播放語音…";u.onend=()=>$("voiceStatus").textContent="語音播放完成";u.onerror=()=>$("voiceStatus").textContent="語音播放未成功，請再試一次。";window.speechSynthesis.speak(u);}
+function stopSpeaking(){if(speechAvailable)window.speechSynthesis.cancel();$("voiceStatus").textContent="已停止語音";}
+function startVoiceRecognition(){const R=window.SpeechRecognition||window.webkitSpeechRecognition;if(!R){$("voiceStatus").textContent="此瀏覽器不支援語音辨識，請使用 Android Chrome 或畫面按鈕。";return;}if(isListening&&speechRecognition){speechRecognition.stop();return;}speechRecognition=new R();speechRecognition.lang="zh-TW";speechRecognition.continuous=false;speechRecognition.interimResults=false;speechRecognition.onstart=()=>{isListening=true;$("voiceCommand").textContent="🎤 正在聆聽…";$("voiceStatus").textContent="請說出指令，例如：開始運動。";};speechRecognition.onresult=e=>{const p=e.results[0][0].transcript.trim();$("voiceStatus").textContent="聽到：「"+p+"」";handleVoiceCommand(p);};speechRecognition.onerror=e=>$("voiceStatus").textContent="語音辨識遇到問題："+e.error+"。也可以使用畫面按鈕。";speechRecognition.onend=()=>{isListening=false;$("voiceCommand").textContent="🎤 開始說話";};try{speechRecognition.start();}catch(e){$("voiceStatus").textContent="無法啟動麥克風，請確認網站權限。";}}
+function handleVoiceCommand(raw){const t=raw.replace(/[，。！？\s]/g,"");if(t.includes("開始")&&(t.includes("運動")||t.includes("相機"))){speak("好的，準備開始運動。請確認周圍安全，並將全身放入鏡頭。");if(!running)startCamera();}else if(t.includes("停止")||t.includes("關閉相機")){stopCamera();speak("已停止相機。請注意安全。");}else if(t.includes("下一個")||t.includes("換運動")){const o=["knee","arm","sit"],n=o[(o.indexOf(selected)+1)%3];setExercise(n);speak("已切換為"+names[n]+"。");}else if(t.includes("幾次")||t.includes("次數")||t.includes("運動紀錄")){speak("你今天累計完成"+todayCount()+"次運動。本次完成"+reps+"次。每日目標是"+goal+"次。");}else if(t.includes("藥物")||t.includes("衛教")){document.querySelector('[data-tab="medicine"]').click();speak("藥物安全提醒。鎮靜安眠藥可能造成嗜睡及步態不穩；降血壓藥可能造成起身頭暈；部分降血糖藥可能造成低血糖；利尿劑可能增加頻尿及脫水風險。請勿自行停藥或調整劑量。");}else if(t.includes("抬腿")){setExercise("knee");speak("已選擇原地抬腿。請扶穩椅背再開始。");}else if(t.includes("手臂")||t.includes("伸展")){setExercise("arm");speak("已選擇手臂伸展。請在舒適範圍內慢慢活動。");}else if(t.includes("坐站")||t.includes("椅子")){setExercise("sit");speak("已選擇坐站運動。請使用穩固的椅子，必要時請家人陪同。");}else speak("抱歉，我沒有聽懂。你可以說開始運動、停止運動、下一個運動、今天運動幾次，或播放藥物衛教。");}
+$("speakHelp").onclick=()=>speak("歡迎使用智慧藥事照護銀髮族運動姿勢偵測系統。請先選擇運動，再按開啟相機並開始。你也可以按下麥克風，說開始運動、停止運動、下一個運動、今天運動幾次，或播放藥物衛教。");$("voiceCommand").onclick=startVoiceRecognition;$("stopSpeech").onclick=()=>{stopSpeaking();if(isListening)speechRecognition.stop();};$("speakMedicine").onclick=()=>speak("藥物安全衛教。鎮靜安眠藥可能造成嗜睡、頭暈及步態不穩。降血壓藥可能造成血壓降低，起身過快時頭暈。部分降血糖藥可能造成低血糖，請留意發抖、冒冷汗及心悸。利尿劑可能增加排尿，也可能造成脫水或頭暈。運動中若不舒服請停止活動。請依照醫囑用藥，不可自行停藥或調整劑量。");
+let goal=Number(localStorage.getItem("silver_goal")||20),daily=JSON.parse(localStorage.getItem("silver_daily")||"{}"),sessions=JSON.parse(localStorage.getItem("silver_sessions")||"[]"),kneeBaseline={left:null,right:null},baselineSamples={left:[],right:[]};
+$("goal").textContent=goal;$("goalInput").value=goal;
+function dateKey(){return new Date().toLocaleDateString("sv-SE")}function todayCount(){return Number(daily[dateKey()]||0)}
+function updateProgress(){const n=todayCount(),pct=Math.min(100,Math.round(n/Math.max(goal,1)*100));$("todayTotal").textContent=n;$("todayPercent").textContent=pct+"%";$("recordBar").style.width=pct+"%";$("goal").textContent=goal;$("progressBar").style.width=Math.min(100,Math.round(reps/goal*100))+"%";$("progressText").textContent=`本次 ${reps} 次 · 今日累計 ${n} 次 · 今日目標 ${pct}%`;}
+function setFeedback(t){if(t!==lastFeedback){$("feedback").textContent=t;lastFeedback=t;}}function updateSaveButton(){$("saveSession").disabled=reps<1;}
+function setExercise(ex){selected=ex;reps=0;phase="down";$("count").textContent="0";updateSaveButton();if(ex==="knee"){kneeBaseline={left:null,right:null};baselineSamples={left:[],right:[]};}$("currentExercise").textContent=names[ex];document.querySelectorAll(".exercise").forEach(b=>b.classList.toggle("selected",b.dataset.ex===ex));setFeedback(ex==="knee"?"站穩並扶著穩固椅背。系統會先記錄您的自然站立膝蓋位置，抬高約 0.4 個大腿長即可計次，不必勉強抬高。":ex==="arm"?"肩膀放鬆，手臂向上伸展至舒適高度，再慢慢放下，避免疼痛。":"使用穩固、有靠背的椅子，雙腳踩穩，必要時扶手或請家人陪同。");}
+document.querySelectorAll(".exercise").forEach(b=>b.onclick=()=>{setExercise(b.dataset.ex);speak("目前選擇"+names[b.dataset.ex]+"。"+$("feedback").textContent);});
+document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===b));document.querySelectorAll(".panel").forEach(x=>x.classList.toggle("active",x.id===b.dataset.tab));if(b.dataset.tab==="record")renderHistory();});
+$("saveGoal").onclick=()=>{const v=Number($("goalInput").value);if(!Number.isInteger(v)||v<1||v>300){alert("請輸入 1 到 300 之間的整數。");return;}goal=v;localStorage.setItem("silver_goal",goal);updateProgress();};
+function angle(a,b,c){const ab=[a.x-b.x,a.y-b.y],cb=[c.x-b.x,c.y-b.y],dot=ab[0]*cb[0]+ab[1]*cb[1],mag=Math.hypot(...ab)*Math.hypot(...cb);return Math.acos(Math.max(-1,Math.min(1,dot/(mag||1))))*180/Math.PI;}
+function visible(lm,i){return lm[i]&&(lm[i].visibility??1)>.45}function getPoseAngle(lm,a,b,c){if(!visible(lm,a)||!visible(lm,b)||!visible(lm,c))return null;return angle(lm[a],lm[b],lm[c]);}
+function countRep(lm){const now=performance.now();if(now-lastCountAt<650)return;let message="",trigger=false;if(selected==="knee"){const sides=[{key:"left",hip:23,knee:25,ankle:27},{key:"right",hip:24,knee:26,ankle:28}];sides.forEach(s=>{if(!kneeBaseline[s.key]&&visible(lm,s.hip)&&visible(lm,s.knee)&&visible(lm,s.ankle)){const a=getPoseAngle(lm,s.hip,s.knee,s.ankle),len=Math.hypot(lm[s.hip].x-lm[s.knee].x,lm[s.hip].y-lm[s.knee].y);if(a!==null&&a>150&&len>.035){baselineSamples[s.key].push({kneeY:lm[s.knee].y,thighLength:len});if(baselineSamples[s.key].length>=12){const ss=baselineSamples[s.key].slice(-12);kneeBaseline[s.key]={kneeY:ss.reduce((s,v)=>s+v.kneeY,0)/ss.length,thighLength:ss.reduce((s,v)=>s+v.thighLength,0)/ss.length};}}}});const ready=!!(kneeBaseline.left||kneeBaseline.right);if(!ready)message="請先自然站直並扶穩椅背，系統正在記錄您的站立膝蓋位置。";else{const raised=sides.some(s=>{const b=kneeBaseline[s.key];return !!b&&visible(lm,s.hip)&&visible(lm,s.knee)&&lm[s.knee].y<b.kneeY-.4*b.thighLength;});if(raised){message="很好！膝蓋已比您的站立基準抬高約 0.4 個大腿長，請保持平衡。";if(phase==="down")phase="up";}else{message="慢慢放下腳，回到自然站立位置，再準備下一次。";if(phase==="up"){phase="down";trigger=true;}}}}else if(selected==="arm"){const up=(visible(lm,11)&&visible(lm,15)&&lm[15].y<lm[11].y-.05)||(visible(lm,12)&&visible(lm,16)&&lm[16].y<lm[12].y-.05);if(up){message="手臂伸展中，肩膀保持放鬆。";if(phase==="down")phase="up";}else{message="慢慢將手臂放下。";if(phase==="up"){phase="down";trigger=true;}}}else{const lk=getPoseAngle(lm,23,25,27),rk=getPoseAngle(lm,24,26,28),sh=getPoseAngle(lm,11,23,25),shr=getPoseAngle(lm,12,24,26),knee=lk!==null&&rk!==null?(lk+rk)/2:(lk??rk),trunk=sh!==null&&shr!==null?(sh+shr)/2:(sh??shr);if(knee===null)message="請讓髖部、膝蓋及腳踝都在鏡頭中。";else if(knee>150){message="站立姿勢，請保持平衡再慢慢坐下。";if(phase==="down")phase="up";}else if(knee<115){message="坐姿穩定，準備慢慢站起。";if(phase==="up"){phase="down";trigger=true;}}else message="動作放慢，保持膝蓋與腳尖方向一致。";if(trunk!==null&&trunk<45)message="請避免過度前傾，動作放慢並注意平衡。";}setFeedback(message);if(trigger){reps++;lastCountAt=now;$("count").textContent=reps;updateSaveButton();daily[dateKey()]=todayCount()+1;localStorage.setItem("silver_daily",JSON.stringify(daily));updateProgress();speak("第"+reps+"次完成！");if(reps%5===0)setTimeout(()=>speak("做得很好！本次已完成"+reps+"次，請記得保持呼吸並注意平衡。"),1200);}}
+function drawPose(lm){const w=canvas.width=video.videoWidth,h=canvas.height=video.videoHeight;ctx.clearRect(0,0,w,h);const good=i=>visible(lm,i),sx=i=>(1-lm[i].x)*w;ctx.lineWidth=Math.max(3,w/240);ctx.strokeStyle="#58e0ae";ctx.fillStyle="#ffcf70";EDGES.forEach(([a,b])=>{const ia=mapIndex[a],ib=mapIndex[b];if(!good(ia)||!good(ib))return;ctx.beginPath();ctx.moveTo(sx(ia),lm[ia].y*h);ctx.lineTo(sx(ib),lm[ib].y*h);ctx.stroke();});COCO.forEach(([name,i],idx)=>{if(!good(i))return;const p=lm[i],x=sx(i),y=p.y*h;ctx.beginPath();ctx.arc(x,y,Math.max(5,w/105),0,Math.PI*2);ctx.fill();ctx.strokeStyle="#173b32";ctx.lineWidth=2;ctx.stroke();ctx.font=`bold ${Math.max(13,w/65)}px sans-serif`;ctx.fillStyle="#fff";ctx.strokeStyle="#173b32";ctx.lineWidth=3;const label=`${idx} ${name}`;ctx.textAlign="left";const lx=Math.min(Math.max(4,x+8),Math.max(4,w-ctx.measureText(label).width-4));ctx.strokeText(label,lx,y-8);ctx.fillText(label,lx,y-8);});$("keypointList").innerHTML=COCO.map(([n,i],idx)=>{const p=lm[i],v=p?(p.visibility??1):0;return `<div class="kp"><span>${idx}. ${n}</span><b>${p?Math.round(v*100)+"%":"—"}</b></div>`;}).join("");}
+async function initModel(){if(landmarker)return landmarker;$("cameraStatus").textContent="正在載入 AI 姿勢模型…";const vision=await FilesetResolver.forVisionTasks("https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm");landmarker=await PoseLandmarker.createFromOptions(vision,{baseOptions:{modelAssetPath:"https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task",delegate:"CPU"},runningMode:"VIDEO",numPoses:1,minPoseDetectionConfidence:.5,minPosePresenceConfidence:.5,minTrackingConfidence:.5});return landmarker;}
+async function startCamera(){try{if(!navigator.mediaDevices?.getUserMedia)throw new Error("目前瀏覽器無法使用相機，請改用 HTTPS 網址並以 Android Chrome 開啟。");$("startCam").disabled=true;await initModel();stream=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:"user",width:{ideal:1280},height:{ideal:720}}});video.srcObject=stream;await video.play();$("placeholder").style.display="none";running=true;$("stopCam").disabled=false;$("cameraStatus").textContent="相機已啟動，請將全身放入畫面。";$("detectState").textContent="辨識中";loop();}catch(e){$("cameraStatus").textContent="啟動失敗："+(e.message||e);$("startCam").disabled=false;alert("無法啟動相機或模型。\n請確認：使用 HTTPS、已允許相機權限、網路可連線載入 MediaPipe 模型。\n\n"+(e.message||e));}}
+function loop(){if(!running)return;if(video.readyState>=2&&video.currentTime!==lastVideoTime){lastVideoTime=video.currentTime;try{const r=landmarker.detectForVideo(video,performance.now());if(r.landmarks?.length){const lm=r.landmarks[0];drawPose(lm);countRep(lm);$("detectState").textContent="已偵測到人體";}else{ctx.clearRect(0,0,canvas.width,canvas.height);$("detectState").textContent="尚未偵測到人體";$("keypointList").innerHTML='<div class="empty">尚未偵測到人體，請調整鏡頭位置。</div>';}}catch(e){console.error(e);}}raf=requestAnimationFrame(loop);}
+function stopCamera(){running=false;cancelAnimationFrame(raf);if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;video.srcObject=null;ctx.clearRect(0,0,canvas.width,canvas.height);$("placeholder").style.display="block";$("stopCam").disabled=true;$("startCam").disabled=false;$("cameraStatus").textContent="相機已停止";$("detectState").textContent="等待相機";}
+$("startCam").onclick=startCamera;$("stopCam").onclick=stopCamera;
+$("saveSession").onclick=()=>{if(reps<1){$("saveStatus").textContent="本次尚未完成動作，暫無可儲存次數。";updateSaveButton();return;}const n=reps;sessions.unshift({date:new Date().toLocaleString("zh-TW"),exercise:names[selected],count:n});sessions=sessions.slice(0,100);localStorage.setItem("silver_sessions",JSON.stringify(sessions));reps=0;phase="down";$("count").textContent="0";updateProgress();updateSaveButton();$("saveStatus").textContent=`已儲存：${names[selected]} ${n} 次；本次計數已歸零。`;renderHistory();};
+function renderHistory(){const c=$("historyList");c.replaceChildren();if(!sessions.length){const e=document.createElement("div");e.className="empty";e.textContent="目前尚無紀錄。";c.appendChild(e);return;}sessions.forEach(s=>{const row=document.createElement("div");row.className="historyItem";const info=document.createElement("span"),b=document.createElement("b"),br=document.createElement("br"),d=document.createElement("small"),count=document.createElement("b");b.textContent=String(s.exercise??"運動");d.className="sub";d.textContent=String(s.date??"");info.append(b,br,d);count.textContent=String(Number(s.count)||0)+" 次";row.append(info,count);c.appendChild(row);});}
+$("clearHistory").onclick=()=>{if(confirm("確定清除所有歷史運動紀錄？")){sessions=[];localStorage.removeItem("silver_sessions");renderHistory();}};
+/* OpenRouter AI 藥事問答：Key 僅保留在目前頁面記憶體，不寫入 localStorage */
+let currentApiKey="";
+$("openrouterKey").addEventListener("input",e=>{currentApiKey=e.target.value.trim();});
+$("toggleKey").onclick=()=>{$("openrouterKey").type=$("openrouterKey").type==="password"?"text":"password";};
+$("clearKey").onclick=()=>{currentApiKey="";$("openrouterKey").value="";$("aiStatus").textContent="已清除 API Key。";};
+$("clearAI").onclick=()=>{$("aiQuestion").value="";$("aiAnswer").textContent="尚未提出問題。";$("aiStatus").textContent="已清除問題與回覆。";};
+$("askAI").onclick=async()=>{const key=currentApiKey.trim(),question=$("aiQuestion").value.trim(),model=$("aiModel").value;if(!key){$("aiStatus").textContent="請先輸入 OpenRouter API Key。";return;}if(!question){$("aiStatus").textContent="請先輸入想詢問的問題。";return;}const btn=$("askAI");btn.disabled=true;btn.textContent="詢問中…";$("aiStatus").textContent="正在連線 AI，請稍候…";$("aiAnswer").textContent="";try{const res=await fetch("https://openrouter.ai/api/v1/chat/completions",{method:"POST",headers:{"Authorization":"Bearer "+key,"Content-Type":"application/json","HTTP-Referer":location.href,"X-Title":"智慧藥事照護－銀髮族運動姿勢偵測系統"},body:JSON.stringify({model,messages:[{role:"system",content:"你是藥事衛教資訊助理。請使用繁體中文回答，提供一般藥物資訊、常見副作用、交互作用與衛教重點。不要診斷，不要要求使用者自行停藥或調整劑量。遇到個人化治療、急症或資訊不足時，提醒諮詢醫師或藥師。回答清楚、保守，並說明不能取代專業評估。"},{"role":"user",content:question}],temperature:.3})});let data={};try{data=await res.json();}catch{}if(!res.ok)throw new Error(data.error?.message||"API 請求失敗（"+res.status+"）");const answer=data.choices?.[0]?.message?.content;if(!answer)throw new Error("沒有收到有效回覆，請稍後再試。");$("aiAnswer").textContent=answer;$("aiStatus").textContent="回答完成。請再確認重要用藥資訊。";}catch(e){$("aiStatus").textContent="連線失敗："+e.message;$("aiAnswer").textContent="請確認 API Key 是否正確、帳戶是否有可用額度，以及網路是否正常。";}finally{btn.disabled=false;btn.textContent="送出問題";}};
+window.addEventListener("pagehide",stopCamera);setExercise("knee");updateProgress();renderHistory();
 </script>
 </body>
 </html>
