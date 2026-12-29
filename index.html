@@ -31,7 +31,16 @@ label{font-weight:700;display:block;margin:8px 0}.stats{display:grid;grid-templa
 .exerciseCards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.exercise{border:2px solid var(--line);border-radius:16px;padding:14px;background:white;text-align:left;color:var(--ink)}.exercise.selected{border-color:var(--green);background:#f0f8f3}.exercise b{display:block;font-size:18px;margin:6px 0}.exercise .icon{font-size:28px}
 .keypoints{display:grid;grid-template-columns:repeat(2,1fr);gap:5px;max-height:250px;overflow:auto;margin-top:10px}.kp{font-size:13px;padding:7px 9px;background:#f4f7f4;border-radius:8px;display:flex;justify-content:space-between;gap:8px}
 .medicineGrid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.med{border:1px solid var(--line);border-radius:16px;padding:17px}.med h4{font-size:19px;margin:0 0 8px}.med p{margin:7px 0;line-height:1.55}.risk{display:inline-block;background:#fff0e3;color:#8a4d1e;padding:5px 9px;border-radius:20px;font-size:13px;font-weight:800}
-.historyItem{padding:12px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:10px}.empty{color:var(--muted);padding:15px 0}
+.historyItem{padding:12px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:10px}
+.waterHero{background:#eef8fb;border-radius:16px;padding:18px;margin:12px 0}
+.waterAmount{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.waterAmount strong{font-size:clamp(36px,8vw,54px);color:#247f9b}
+.waterAmount span{font-size:20px;color:var(--muted)}
+#waterProgressBar{background:linear-gradient(90deg,#54b7d0,#83d4df)}
+.waterQuick{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}
+.waterQuick button{min-height:58px}
+@media(max-width:600px){.waterQuick{grid-template-columns:repeat(2,1fr)}}
+.empty{color:var(--muted);padding:15px 0}
 .aiAnswer{white-space:pre-wrap;background:#f3f8f5;border-radius:14px;padding:15px;min-height:70px;line-height:1.65;overflow-wrap:anywhere}
 .footer{text-align:center;color:#667771;font-size:13px;line-height:1.7;margin-top:22px}
 .modal{position:fixed;inset:0;background:#10231fcc;display:none;place-items:center;padding:18px;z-index:5}.modal.show{display:grid}.modalbox{background:white;border-radius:20px;padding:22px;max-width:480px;width:100%}.modalbox h3{margin-top:0}
@@ -55,7 +64,7 @@ label{font-weight:700;display:block;margin:8px 0}.stats{display:grid;grid-templa
   <div class="row" style="margin:0"><button class="secondary" id="speakHelp">🔊 播放操作說明</button><button class="primary" id="voiceCommand">🎤 開始說話</button><button class="danger" id="stopSpeech">🔇 停止語音</button></div>
 </section>
 <nav class="tabs" aria-label="主要功能">
-  <button class="tab active" data-tab="training">🏃 運動偵測</button><button class="tab" data-tab="record">📊 運動紀錄</button><button class="tab" data-tab="medicine">💊 藥物安全衛教</button><button class="tab" data-tab="about">ℹ️ 使用說明</button>
+  <button class="tab active" data-tab="training">🏃 運動偵測</button><button class="tab" data-tab="record">📊 運動紀錄</button><button class="tab" data-tab="water">💧 飲水紀錄</button><button class="tab" data-tab="medicine">💊 藥物安全衛教</button><button class="tab" data-tab="about">ℹ️ 使用說明</button>
 </nav>
 <section id="training" class="panel active">
 <div class="exerciseCards" style="margin-bottom:18px">
@@ -72,7 +81,40 @@ label{font-weight:700;display:block;margin:8px 0}.stats{display:grid;grid-templa
 <div class="card"><h3>🦴 COCO 標準 17 個關節點</h3><p class="sub">畫面僅顯示對應的 17 個主要關節點。信心值為模型估計的可見程度，並非醫療檢查結果。</p><div class="keypoints" id="keypointList"><div class="empty">開啟相機後顯示關節資訊。</div></div></div>
 </section>
 <section id="record" class="panel"><div class="grid"><div class="card"><h3>📅 今日活動摘要</h3><div class="stats"><div class="stat"><strong id="todayTotal">0</strong><span>今日累計次數</span></div><div class="stat"><strong id="todayPercent">0%</strong><span>目標完成率</span></div></div><div class="progress"><div id="recordBar"></div></div><p class="sub">完成率達 100% 即代表達成自行設定的每日目標。</p></div><div class="card"><h3>📝 儲存本次紀錄</h3><p class="sub">每次運動結束後，可將本次次數與運動項目儲存至本機。</p><button class="primary" id="saveSession" disabled>儲存本次運動</button><div class="status" id="saveStatus"></div></div></div><div class="card"><h3>歷史運動紀錄</h3><div id="historyList" class="empty">目前尚無紀錄。</div><button class="danger" id="clearHistory" style="margin-top:14px">清除本機紀錄</button></div></section>
-<section id="medicine" class="panel">
+
+<section id="water" class="panel">
+ <div class="card">
+  <h3>💧 今日飲水進度</h3>
+  <p class="sub">記錄每天喝水的容量，幫助建立規律補充水分的習慣。每日目標請依個人健康狀況及醫療人員建議設定。</p>
+  <div class="waterHero">
+   <div class="waterAmount"><strong id="waterToday">0</strong><span>／ <b id="waterGoalLabel">2000</b> mL</span></div>
+   <div class="progress"><div id="waterProgressBar"></div></div>
+   <div class="sub" id="waterProgressText">今日完成 0%</div>
+  </div>
+  <label for="waterGoalInput">設定每日飲水目標（mL）</label>
+  <div class="row"><input id="waterGoalInput" type="number" min="1" max="10000" value="2000" style="max-width:180px"><button class="secondary" id="saveWaterGoal">儲存目標</button></div>
+ </div>
+ <div class="card">
+  <h3>🥛 記錄這次喝水</h3>
+  <p class="sub">選擇下方常用容量，或自行輸入實際飲水量。</p>
+  <div class="waterQuick">
+   <button class="secondary waterAdd" data-ml="100">＋ 100 mL</button>
+   <button class="secondary waterAdd" data-ml="200">＋ 200 mL</button>
+   <button class="secondary waterAdd" data-ml="300">＋ 300 mL</button>
+   <button class="secondary waterAdd" data-ml="500">＋ 500 mL</button>
+  </div>
+  <label for="waterCustom">自訂容量（mL）</label>
+  <div class="row"><input id="waterCustom" type="number" min="1" max="5000" placeholder="例如：250" style="max-width:180px"><button class="primary" id="addCustomWater">新增紀錄</button></div>
+  <div class="status" id="waterStatus" role="status"></div>
+ </div>
+ <div class="card">
+  <h3>📝 今日飲水明細</h3>
+  <div id="waterHistory" class="empty">今天還沒有飲水紀錄。</div>
+  <button class="danger" id="clearWaterToday" style="margin-top:14px">清除今日飲水紀錄</button>
+ </div>
+ <div class="tip">💡 提醒：飲水需求會因體重、活動量、天氣及健康狀況而不同。若有心臟、腎臟疾病、洗腎、器官移植後或醫師交代限水，請依醫療團隊指示設定飲水量，不要直接套用預設目標。</div>
+</section>
+\n<section id="medicine" class="panel">
  <div class="card"><h3>💊 藥物與活動安全</h3><button class="secondary" id="speakMedicine">🔊 聆聽藥物安全衛教</button><p class="sub">部分藥物可能造成頭暈、嗜睡、姿勢性低血壓或低血糖，增加活動時跌倒的風險。以下為一般衛教資訊，實際情況仍須依個人處方及醫療專業人員評估。</p>
  <div class="medicineGrid">
   <article class="med"><h4>🌙 鎮靜安眠藥</h4><span class="risk">嗜睡／反應變慢</span><p><b>可能影響：</b>嗜睡、頭暈、步態不穩，部分藥物可能影響隔天精神與平衡。</p><p><b>活動提醒：</b>服藥後避免夜間自行起身運動；白天若仍昏沉，先暫停活動並尋求協助。</p><p><b>用藥注意：</b>依醫囑於指定時間使用，避免自行加量，也不要與酒精併用。</p></article>
@@ -91,7 +133,7 @@ label{font-weight:700;display:block;margin:8px 0}.stats{display:grid;grid-templa
  </div>
  <div class="tip"><b>重要提醒：</b>若運動時胸痛、明顯喘不過氣、暈厥、嚴重頭暈或出現低血糖症狀，請立即停止活動並尋求適當醫療協助。請勿因本頁資訊自行停藥或更改藥物劑量。</div>
 </section>
-<section id="about" class="panel"><div class="card"><h3>📘 使用方式</h3><ol style="line-height:2.0;padding-left:24px"><li>使用 HTTPS 網址開啟本網站，允許瀏覽器使用相機。</li><li>選擇原地抬腿、手臂伸展或坐站運動。</li><li>將身體完整放入鏡頭範圍，依畫面提醒緩慢完成動作。</li><li>系統依關節位置變化估算動作次數，完成後可到「運動紀錄」儲存。</li><li>可閱讀「藥物安全衛教」，了解常見藥物可能造成的活動風險。</li></ol></div><div class="card"><h3>🔒 隱私與使用限制</h3><p class="sub" style="font-size:16px">本 Demo 透過瀏覽器相機及 MediaPipe 在裝置端進行姿勢估算，不會主動上傳或儲存相機影像。運動次數與目標以 localStorage 儲存在目前瀏覽器。清除瀏覽器資料可能使紀錄消失。</p><p class="sub" style="font-size:16px">本系統僅供健康促進與藥事衛教展示，不具醫療診斷、跌倒預測或復健處方功能。關節點信心值、角度及次數可能受光線、遮擋、鏡頭角度及衣著影響，不應作為醫療決策依據。</p></div></section>
+<section id="about" class="panel"><div class="card"><h3>📘 使用方式</h3><ol style="line-height:2.0;padding-left:24px"><li>使用 HTTPS 網址開啟本網站，允許瀏覽器使用相機。</li><li>選擇原地抬腿、手臂伸展或坐站運動。</li><li>將身體完整放入鏡頭範圍，依畫面提醒緩慢完成動作。</li><li>系統依關節位置變化估算動作次數，完成後可到「運動紀錄」儲存。</li><li>可閱讀「藥物安全衛教」，了解常見藥物可能造成的活動風險。</li></ol></div><div class="card"><h3>🔒 隱私與使用限制</h3><p class="sub" style="font-size:16px">本 Demo 透過瀏覽器相機及 MediaPipe 在裝置端進行姿勢估算，不會主動上傳或儲存相機影像。運動次數、運動目標、飲水紀錄與飲水目標以 localStorage 儲存在目前瀏覽器。清除瀏覽器資料可能使紀錄消失。</p><p class="sub" style="font-size:16px">本系統僅供健康促進與藥事衛教展示，不具醫療診斷、跌倒預測或復健處方功能。關節點信心值、角度及次數可能受光線、遮擋、鏡頭角度及衣著影響，不應作為醫療決策依據。</p></div></section>
 <footer class="footer">智慧藥事照護－銀髮族運動姿勢偵測系統 Demo<br>健康促進與藥事衛教輔助工具｜非醫療診斷系統</footer>
 </main>
 <script type="module">
@@ -114,7 +156,7 @@ function updateProgress(){const n=todayCount(),pct=Math.min(100,Math.round(n/Mat
 function setFeedback(t){if(t!==lastFeedback){$("feedback").textContent=t;lastFeedback=t;}}function updateSaveButton(){$("saveSession").disabled=reps<1;}
 function setExercise(ex){selected=ex;reps=0;phase="down";$("count").textContent="0";updateSaveButton();if(ex==="knee"){kneeBaseline={left:null,right:null};baselineSamples={left:[],right:[]};}$("currentExercise").textContent=names[ex];document.querySelectorAll(".exercise").forEach(b=>b.classList.toggle("selected",b.dataset.ex===ex));setFeedback(ex==="knee"?"站穩並扶著穩固椅背。系統會先記錄您的自然站立膝蓋位置，抬高約 0.4 個大腿長即可計次，不必勉強抬高。":ex==="arm"?"肩膀放鬆，手臂向上伸展至舒適高度，再慢慢放下，避免疼痛。":"使用穩固、有靠背的椅子，雙腳踩穩，必要時扶手或請家人陪同。");}
 document.querySelectorAll(".exercise").forEach(b=>b.onclick=()=>{setExercise(b.dataset.ex);speak("目前選擇"+names[b.dataset.ex]+"。"+$("feedback").textContent);});
-document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===b));document.querySelectorAll(".panel").forEach(x=>x.classList.toggle("active",x.id===b.dataset.tab));if(b.dataset.tab==="record")renderHistory();});
+document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===b));document.querySelectorAll(".panel").forEach(x=>x.classList.toggle("active",x.id===b.dataset.tab));if(b.dataset.tab==="record")renderHistory();if(b.dataset.tab==="water")renderWater();});
 $("saveGoal").onclick=()=>{const v=Number($("goalInput").value);if(!Number.isInteger(v)||v<1||v>300){alert("請輸入 1 到 300 之間的整數。");return;}goal=v;localStorage.setItem("silver_goal",goal);updateProgress();};
 function angle(a,b,c){const ab=[a.x-b.x,a.y-b.y],cb=[c.x-b.x,c.y-b.y],dot=ab[0]*cb[0]+ab[1]*cb[1],mag=Math.hypot(...ab)*Math.hypot(...cb);return Math.acos(Math.max(-1,Math.min(1,dot/(mag||1))))*180/Math.PI;}
 function visible(lm,i){return lm[i]&&(lm[i].visibility??1)>.45}function getPoseAngle(lm,a,b,c){if(!visible(lm,a)||!visible(lm,b)||!visible(lm,c))return null;return angle(lm[a],lm[b],lm[c]);}
@@ -128,6 +170,71 @@ $("startCam").onclick=startCamera;$("stopCam").onclick=stopCamera;
 $("saveSession").onclick=()=>{if(reps<1){$("saveStatus").textContent="本次尚未完成動作，暫無可儲存次數。";updateSaveButton();return;}const n=reps;sessions.unshift({date:new Date().toLocaleString("zh-TW"),exercise:names[selected],count:n});sessions=sessions.slice(0,100);localStorage.setItem("silver_sessions",JSON.stringify(sessions));reps=0;phase="down";$("count").textContent="0";updateProgress();updateSaveButton();$("saveStatus").textContent=`已儲存：${names[selected]} ${n} 次；本次計數已歸零。`;renderHistory();};
 function renderHistory(){const c=$("historyList");c.replaceChildren();if(!sessions.length){const e=document.createElement("div");e.className="empty";e.textContent="目前尚無紀錄。";c.appendChild(e);return;}sessions.forEach(s=>{const row=document.createElement("div");row.className="historyItem";const info=document.createElement("span"),b=document.createElement("b"),br=document.createElement("br"),d=document.createElement("small"),count=document.createElement("b");b.textContent=String(s.exercise??"運動");d.className="sub";d.textContent=String(s.date??"");info.append(b,br,d);count.textContent=String(Number(s.count)||0)+" 次";row.append(info,count);c.appendChild(row);});}
 $("clearHistory").onclick=()=>{if(confirm("確定清除所有歷史運動紀錄？")){sessions=[];localStorage.removeItem("silver_sessions");renderHistory();}};
+
+/* 飲水紀錄：依日期分開保存，資料僅存在目前瀏覽器 */
+let waterGoal=Number(localStorage.getItem("silver_water_goal")||2000);
+let waterRecords=JSON.parse(localStorage.getItem("silver_water_records")||"{}");
+function waterDateKey(){return new Date().toLocaleDateString("sv-SE");}
+function todayWaterRecords(){return Array.isArray(waterRecords[waterDateKey()])?waterRecords[waterDateKey()]:[];}
+function renderWater(){
+ const list=todayWaterRecords();
+ const total=list.reduce((sum,item)=>sum+(Number(item.ml)||0),0);
+ const pct=Math.min(100,Math.round(total/Math.max(waterGoal,1)*100));
+ $("waterToday").textContent=total.toLocaleString("zh-TW");
+ $("waterGoalLabel").textContent=waterGoal.toLocaleString("zh-TW");
+ $("waterProgressBar").style.width=pct+"%";
+ $("waterProgressText").textContent="今日完成 "+pct+"%"+(total>=waterGoal?" · 已達成今日目標！":" · 繼續保持，記得適時補充水分。");
+ $("waterGoalInput").value=waterGoal;
+ const box=$("waterHistory");box.replaceChildren();
+ if(!list.length){
+  const e=document.createElement("div");e.className="empty";e.textContent="今天還沒有飲水紀錄。";box.appendChild(e);return;
+ }
+ [...list].reverse().forEach((item,reverseIndex)=>{
+  const originalIndex=list.length-1-reverseIndex;
+  const row=document.createElement("div");row.className="historyItem";
+  const info=document.createElement("span"),title=document.createElement("b"),time=document.createElement("small"),remove=document.createElement("button");
+  title.textContent=Number(item.ml)+" mL";time.className="sub";time.textContent=item.time||"";
+  info.append(title,document.createElement("br"),time);
+  remove.className="danger";remove.textContent="刪除";remove.style.padding="8px 12px";
+  remove.onclick=()=>{
+   const records=todayWaterRecords();records.splice(originalIndex,1);
+   waterRecords[waterDateKey()]=records;
+   localStorage.setItem("silver_water_records",JSON.stringify(waterRecords));
+   renderWater();$("waterStatus").textContent="已刪除這筆飲水紀錄。";
+  };
+  row.append(info,remove);box.appendChild(row);
+ });
+}
+function addWater(ml){
+ const amount=Number(ml);
+ if(!Number.isInteger(amount)||amount<1||amount>5000){
+  $("waterStatus").textContent="請輸入 1 至 5000 mL 的整數。";return;
+ }
+ const key=waterDateKey();
+ if(!Array.isArray(waterRecords[key]))waterRecords[key]=[];
+ waterRecords[key].push({ml:amount,time:new Date().toLocaleTimeString("zh-TW",{hour:"2-digit",minute:"2-digit"})});
+ localStorage.setItem("silver_water_records",JSON.stringify(waterRecords));
+ renderWater();$("waterStatus").textContent="已新增 "+amount+" mL 飲水紀錄。";
+}
+document.querySelectorAll(".waterAdd").forEach(btn=>btn.onclick=()=>addWater(btn.dataset.ml));
+$("addCustomWater").onclick=()=>{addWater($("waterCustom").value);$("waterCustom").value="";};
+$("waterCustom").addEventListener("keydown",e=>{if(e.key==="Enter")$("addCustomWater").click();});
+$("saveWaterGoal").onclick=()=>{
+ const v=Number($("waterGoalInput").value);
+ if(!Number.isInteger(v)||v<1||v>10000){
+  $("waterStatus").textContent="請輸入 1 至 10000 mL 的整數。";return;
+ }
+ waterGoal=v;localStorage.setItem("silver_water_goal",String(v));
+ renderWater();$("waterStatus").textContent="每日飲水目標已更新。請確認此目標符合醫療人員建議。";
+};
+$("clearWaterToday").onclick=()=>{
+ if(confirm("確定清除今天所有飲水紀錄？")){
+  delete waterRecords[waterDateKey()];
+  localStorage.setItem("silver_water_records",JSON.stringify(waterRecords));
+  renderWater();$("waterStatus").textContent="今日飲水紀錄已清除。";
+ }
+};
+
 /* OpenRouter AI 藥事問答：Key 僅保留在目前頁面記憶體，不寫入 localStorage */
 let currentApiKey="";
 $("openrouterKey").addEventListener("input",e=>{currentApiKey=e.target.value.trim();});
@@ -135,7 +242,7 @@ $("toggleKey").onclick=()=>{$("openrouterKey").type=$("openrouterKey").type==="p
 $("clearKey").onclick=()=>{currentApiKey="";$("openrouterKey").value="";$("aiStatus").textContent="已清除 API Key。";};
 $("clearAI").onclick=()=>{$("aiQuestion").value="";$("aiAnswer").textContent="尚未提出問題。";$("aiStatus").textContent="已清除問題與回覆。";};
 $("askAI").onclick=async()=>{const key=currentApiKey.trim(),question=$("aiQuestion").value.trim(),model=$("aiModel").value;if(!key){$("aiStatus").textContent="請先輸入 OpenRouter API Key。";return;}if(!question){$("aiStatus").textContent="請先輸入想詢問的問題。";return;}const btn=$("askAI");btn.disabled=true;btn.textContent="詢問中…";$("aiStatus").textContent="正在連線 AI，請稍候…";$("aiAnswer").textContent="";try{const res=await fetch("https://openrouter.ai/api/v1/chat/completions",{method:"POST",headers:{"Authorization":"Bearer "+key,"Content-Type":"application/json","HTTP-Referer":location.href,"X-Title":"智慧藥事照護－銀髮族運動姿勢偵測系統"},body:JSON.stringify({model,messages:[{role:"system",content:"你是藥事衛教資訊助理。請使用繁體中文回答，提供一般藥物資訊、常見副作用、交互作用與衛教重點。不要診斷，不要要求使用者自行停藥或調整劑量。遇到個人化治療、急症或資訊不足時，提醒諮詢醫師或藥師。回答清楚、保守，並說明不能取代專業評估。"},{"role":"user",content:question}],temperature:.3})});let data={};try{data=await res.json();}catch{}if(!res.ok)throw new Error(data.error?.message||"API 請求失敗（"+res.status+"）");const answer=data.choices?.[0]?.message?.content;if(!answer)throw new Error("沒有收到有效回覆，請稍後再試。");$("aiAnswer").textContent=answer;$("aiStatus").textContent="回答完成。請再確認重要用藥資訊。";}catch(e){$("aiStatus").textContent="連線失敗："+e.message;$("aiAnswer").textContent="請確認 API Key 是否正確、帳戶是否有可用額度，以及網路是否正常。";}finally{btn.disabled=false;btn.textContent="送出問題";}};
-window.addEventListener("pagehide",stopCamera);setExercise("knee");updateProgress();renderHistory();
+window.addEventListener("pagehide",stopCamera);setExercise("knee");updateProgress();renderHistory();renderWater();
 </script>
 </body>
 </html>
